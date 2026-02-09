@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Monthly Finance Tracker</title>
+<link rel="stylesheet" href="Expense.css">
+</head>
+<body>
+
+<div class="container">
+<h1>📊 Monthly Finance Tracker</h1>
+
+<div class="month">
+    <label>Select Month:</label>
+    <input type="month" id="monthPicker" onchange="calculate()">
+</div>
+
+<h2>➕ Add Income</h2>
+<div class="form">
+    <input type="number" id="incomeAmount" placeholder="Income Amount">
+    <input type="date" id="incomeDate">
+    <button onclick="addIncome()">Add Income</button>
+</div>
+
+<h2>➖ Add Expense</h2>
+<div class="form">
+    <input type="number" id="expenseAmount" placeholder="Expense Amount">
+    <input type="text" id="expenseCategory" placeholder="Category">
+    <input type="date" id="expenseDate">
+    <button onclick="addExpense()">Add Expense</button>
+</div>
+
+
+<div class="summary">
+    <div class="income clickable" onclick="openIncomePopup()">
+        Income ₹<span id="totalIncome">0</span>
+    </div>
+
+    <div class="expense clickable" onclick="openExpensePopup()">
+        Expense ₹<span id="totalExpense">0</span>
+    </div>
+
+    <div class="saving">
+        Savings ₹<span id="savings">0</span>
+    </div>
+</div>
+
+
+<canvas id="chart" width="400" height="200"></canvas>
+
+</div>
+
+
+<div class="modal" id="incomeModal">
+<div class="modal-content">
+<h3>Income Details</h3>
+<p class="msg">Your income entries for this month </p>
+<ul id="incomeList"></ul>
+<button class="close" onclick="closeIncomePopup()">Close</button>
+</div>
+</div>
+
+
+<div class="modal" id="expenseModal">
+<div class="modal-content">
+<h3>Expense Details</h3>
+<p class="msg">You spent money on these </p>
+<ul id="expenseList"></ul>
+<button class="close" onclick="closeExpensePopup()">Close</button>
+</div>
+</div>
+
+<script src="Expense.js"></script>
+</body>
+</html>
